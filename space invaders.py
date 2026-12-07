@@ -16,35 +16,54 @@ clock = pygame.time.Clock()
 # Background
 background = pygame.image.load("background.png")
 background = pygame.transform.scale(background, (600, 800))
-
+#display 
 
 # BUNKER CLASS
 class Bunker:
     def __init__(self, x, y):
 
         self.blocks = []
+        self.block_size = 6
+
+       
+class Bunker:
+    def __init__(self, x, y):
+
         self.block_size = 5
+        self.blocks = []
 
-        # Create small blocks
-        for row in range(8):
-            for col in range(12):
+        # 1 = block, 0 = empty space
+        shape = [
+            "00011111111000",
+            "00111111111100",
+            "01111111111110",
+            "11111111111111",
+            "11111111111111",
+            "11111111111111",
+            "11111100011111",
+            "11111000001111",
+            "11110000000111",
+            "11100000000011"
+        ]
 
-                # Create gap underneath the bunker
-                if row >= 5 and (col < 3 or col > 8):
-                    continue
+        for row in range(len(shape)):
+            for col in range(len(shape[row])):
 
-                block = pygame.Rect(
-                    x + col * self.block_size,
-                    y + row * self.block_size,
-                    self.block_size,
-                    self.block_size
-                )
+                if shape[row][col] == "1":
 
-                self.blocks.append(block)
+                    block = pygame.Rect(
+                        x + col * self.block_size,
+                        y + row * self.block_size,
+                        self.block_size,
+                        self.block_size
+                    )
+
+                    self.blocks.append(block)
 
     def draw(self, screen):
+
         for block in self.blocks:
-            pygame.draw.rect(screen, (0, 255, 0), block)
+            pygame.draw.rect(screen, (225, 225, 0), block)
 
     def collision(self, bullet):
 
@@ -52,13 +71,11 @@ class Bunker:
 
             if block.colliderect(bullet.rect):
 
-                # Remove the block that was hit
                 self.blocks.remove(block)
-
                 return True
 
         return False
-
+     
 
 # BULLET CLASS
 class Bullet:
@@ -73,7 +90,6 @@ class Bullet:
 
     def draw(self, screen):
         pygame.draw.rect(screen, self.colour, self.rect)
-
 
 # PLAYER CLASS
 class Player:
@@ -112,7 +128,6 @@ class Player:
     def draw(self, screen):
         pygame.draw.rect(screen, (0, 200, 255), self.rect)
 
-
 # ENEMY CLASS
 class Enemy:
     def __init__(self, x, y):
@@ -143,7 +158,6 @@ class Enemy:
     def draw(self, screen):
         pygame.draw.rect(screen, (255, 0, 0), self.rect)
 
-
 # CREATE OBJECTS
 
 player = Player()
@@ -170,7 +184,6 @@ player_bullets = []
 enemy_bullets = []
 
 enemy_shoot_timer = 0
-
 
 # GAME LOOP
 run = True
@@ -208,7 +221,6 @@ while run:
         enemies[0].shoot()
         enemy_shoot_timer = 0
 
-
     # PLAYER BULLETS
     for bullet in player_bullets[:]:
 
@@ -241,7 +253,6 @@ while run:
                 player_bullets.remove(bullet)
                 break
 
-
     # ENEMY BULLETS
     for bullet in enemy_bullets[:]:
 
@@ -271,7 +282,6 @@ while run:
             enemy_bullets.remove(bullet)
             print("Player hit!")
 
-
     # DRAW BUNKERS
     for bunker in bunkers:
         bunker.draw(screen)
@@ -293,5 +303,6 @@ while run:
 
     pygame.display.update()
 
-
 pygame.quit()
+
+
