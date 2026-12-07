@@ -9,6 +9,8 @@ screen_width = 600
 screen_height = 800
 
 screen = pygame.display.set_mode((screen_width, screen_height))
+player_img = pygame.image.load("player.png").convert_alpha()
+player_img = pygame.transform.scale(player_img, (50, 30))
 pygame.display.set_caption("Space Invaders")
 
 clock = pygame.time.Clock()
@@ -126,7 +128,7 @@ class Player:
             self.cooldown = 20
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (0, 200, 255), self.rect)
+        screen.blit(player_img, self.rect)
 
 # ENEMY CLASS
 class Enemy:
