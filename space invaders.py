@@ -205,8 +205,9 @@ while run:
     # PLAYER MOVEMENT
     keys = pygame.key.get_pressed()
     player.move(keys)
+    
     if keys[pygame.K_SPACE]:
-    player.shoot()
+        player.shoot()
 
     # ENEMY MOVEMENT
     for enemy in enemies:
