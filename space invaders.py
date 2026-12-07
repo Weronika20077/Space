@@ -163,6 +163,8 @@ class Enemy:
 # CREATE OBJECTS
 
 player = Player()
+lives = 3
+respawn_timer = 0
 
 enemies = [
     Enemy(100, 100),
@@ -205,6 +207,9 @@ while run:
     # PLAYER MOVEMENT
     keys = pygame.key.get_pressed()
     player.move(keys)
+
+    if respawn_timer > 0:
+        respawn_timer -= 1
     
     if keys[pygame.K_SPACE]:
         player.shoot()
@@ -277,10 +282,15 @@ while run:
             continue
 
         # Check player collision
-        if bullet.rect.colliderect(player.rect):
+        if bullet.rect.colliderect(player.rect) and respawn_timer == 0:
 
             enemy_bullets.remove(bullet)
-            print("Player hit!")
+            lives -= 1
+            player.rect.x = 275
+            respawn_timer = 90
+
+            if lives <= 0:
+                run = False
 
     # DRAW BUNKERS
     for bunker in bunkers:
@@ -300,6 +310,11 @@ while run:
     # DRAW ENEMY BULLETS
     for bullet in enemy_bullets:
         bullet.draw(screen)
+
+    lives_text = pygame.font.Font(None, 32).render(
+        f"Lives: {lives}", True, (255, 255, 255)
+    )
+    screen.blit(lives_text, (10, 10))
 
     pygame.display.update()
 
