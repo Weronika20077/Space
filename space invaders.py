@@ -202,14 +202,11 @@ while run:
         if event.type == pygame.QUIT:
             run = False
 
-        if event.type == pygame.KEYDOWN:
-
-            if event.key == pygame.K_SPACE:
-                player.shoot()
-
     # PLAYER MOVEMENT
     keys = pygame.key.get_pressed()
     player.move(keys)
+    if keys[pygame.K_SPACE]:
+    player.shoot()
 
     # ENEMY MOVEMENT
     for enemy in enemies:
